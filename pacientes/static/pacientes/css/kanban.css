@@ -3,7 +3,7 @@
 body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 .app-header{height:64px;background:#fff;border-bottom:1px solid var(--line);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
 .brand-logo{display:flex;align-items:center;gap:.5rem;color:var(--text);text-decoration:none;font-size:1.15rem}
-.brand-mark{color:var(--green);font-size:1.7rem}
+.brand-mark{width:40px;height:40px;object-fit:contain}
 .header-actions{display:flex;align-items:center;gap:.75rem}
 input,select{border:1px solid var(--line);border-radius:8px;padding:.5rem .75rem;background:#fff;color:var(--text)}
 #patient-search{width:240px;background:#f8fafc}

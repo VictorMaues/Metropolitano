@@ -1,14 +1,15 @@
+{% load static %}
 <!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hospital Metropolitano - Painel Sala de Espera</title>
-<link rel="stylesheet" href="kanban.css">
+<link rel="stylesheet" href="{% static 'pacientes/css/kanban.css' %}">
 </head>
 <body>
 <header class="app-header">
-<a href="index.html" class="brand-logo"><b class="brand-mark">●</b><strong>Hospital Metropolitano</strong></a>
+<a href="index.html" class="brand-logo"><img class="brand-mark" src="{% static 'pacientes/img/logo.jpg' %}" alt="Logo Hospital Metropolitano"><strong>Hospital Metropolitano</strong></a>
 <div class="header-actions">
 <input id="patient-search" type="search" placeholder="Buscar paciente ou médico...">
 <img class="avatar" src="https://via.placeholder.com/32" alt="Avatar">

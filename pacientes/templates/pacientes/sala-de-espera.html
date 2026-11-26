@@ -1,14 +1,15 @@
+{% load static %}
 <!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hospital Metropolitano - Lista de espera</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{% static 'pacientes/css/sala-de-espera.css' %}">
 </head>
 <body>
 <aside class="sidebar">
-<div class="logo"><span class="cloud">●</span><strong>Hospital Metropolitano</strong></div>
+<div class="logo"><img src="{% static 'pacientes/img/logo.jpg' %}" alt="Logo Hospital Metropolitano"><strong>Hospital Metropolitano</strong></div>
 <input type="search" placeholder="Pesquisar..." aria-label="Pesquisar">
 <nav>
 <a class="expandable" href="#" aria-expanded="true"><span>Agenda</span><span>⌄</span></a>
