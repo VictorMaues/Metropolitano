@@ -25,6 +25,10 @@ def view_saladeespera(request):
     """View que exibe a página institucional de sala de espera."""
     return render(request, 'pacientes/sala-de-espera.html')
 
+def view_kanban(request):
+    """View que exibe a página institucional de sala de espera."""
+    return render(request, 'pacientes/kanban.html') 
+
 def pagina_inicial(request):
     """Painel geral de pacientes e visão geral do sistema."""
     pacientes = Paciente.objects.all()

@@ -12,6 +12,8 @@ urlpatterns = [
 
     path('saladeespera', views.view_saladeespera, name='sala-de-espera'),
 
+    path('kanban', views.view_kanban, name='kanban'),
+
     # Dashboard de Atendimento Clínico (Clara.care - Restrito: Doutor/Enfermeira/Adm)
     path('dashboard/', views.view_dashboard_atendimento, name='dashboard_atendimento'),
     path('atendimento/', views.view_dashboard_atendimento, name='dashboard_atendimento_alias'),
