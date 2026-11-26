@@ -1,0 +1,36 @@
+:root{--bg:#f4f6f8;--line:#e2e8f0;--text:#1e293b;--muted:#64748b;--blue:#3b82f6;--orange:#f59e0b;--green:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.app-header{height:64px;background:#fff;border-bottom:1px solid var(--line);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.brand-logo{display:flex;align-items:center;gap:.5rem;color:var(--text);text-decoration:none;font-size:1.15rem}
+.brand-mark{color:var(--green);font-size:1.7rem}
+.header-actions{display:flex;align-items:center;gap:.75rem}
+input,select{border:1px solid var(--line);border-radius:8px;padding:.5rem .75rem;background:#fff;color:var(--text)}
+#patient-search{width:240px;background:#f8fafc}
+.avatar{width:32px;height:32px;border-radius:50%}
+.kanban-toolbar{padding:1.25rem 1.5rem .5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.kanban-toolbar h1{font-size:1.45rem}.kanban-toolbar p{font-size:.875rem;color:var(--muted);margin-top:.15rem}
+.toolbar-filters{display:flex;gap:.6rem}
+.kanban-board{padding:1rem 1.5rem 2rem;display:grid;grid-template-columns:repeat(3,minmax(320px,1fr));gap:1.25rem}
+.kanban-column{background:#f8fafc;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:70vh}
+.kanban-column header{height:62px;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);border-top:4px solid}
+.kanban-column[data-column=chegar] header{border-top-color:var(--blue)}
+.kanban-column[data-column=chegada] header{border-top-color:var(--orange)}
+.kanban-column[data-column=atendimento] header{border-top-color:var(--green)}
+.kanban-column h2{font-size:.95rem}.count{font-size:.75rem;padding:.15rem .55rem;border-radius:99px;background:#f1f5f9}
+.cards{padding:.85rem;display:flex;flex-direction:column;gap:.85rem;min-height:150px}
+.cards.dragover{background:#edf2f7;outline:2px dashed #cbd5e1}
+.kanban-card{background:#fff;border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:.9rem;display:flex;flex-direction:column;gap:.75rem;box-shadow:0 2px 6px #0001;cursor:grab}
+.kanban-card[data-col=chegar]{border-left-color:var(--blue)}.kanban-card[data-col=chegada]{border-left-color:var(--orange)}.kanban-card[data-col=atendimento]{border-left-color:var(--green)}
+.kanban-card.dragging{opacity:.45}.kanban-card[hidden]{display:none}
+.card-header{display:flex;justify-content:space-between}.patient{display:flex;align-items:center;gap:.65rem}
+.patient b.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.patient strong{font-size:.92rem}.patient small{display:block;color:var(--muted);font-size:.78rem;margin-top:.2rem}
+.time{text-align:right}.time small{display:block;color:#94a3b8;font-size:.65rem}.time strong{font-size:.9rem}
+.avatar.blue,.badge.blue{background:#dbeafe;color:#1d4ed8}.avatar.orange,.badge.orange{background:#fef3c7;color:#b45309}.avatar.green,.badge.green{background:#d1fae5;color:#047857}.avatar.red,.badge.red{background:#fee2e2;color:#dc2626}
+.badges{display:flex;flex-wrap:wrap;gap:.35rem}.badge{font-size:.72rem;font-weight:600;padding:.2rem .5rem;border-radius:6px}.badge.gray{background:#f1f5f9;color:#475569}
+.type{font-size:.75rem;color:var(--muted);padding:.45rem 0;border-top:1px dashed var(--line);border-bottom:1px solid var(--line)}
+.action,.emergency{border:0;border-radius:6px;padding:.35rem .65rem;font-size:.75rem;font-weight:600;cursor:pointer;align-self:flex-start}.action{background:var(--green);color:#fff}.emergency{border:1px solid #fecaca;background:#fef2f2;color:#dc2626}
+.toast-container{position:fixed;right:1.5rem;bottom:1.5rem;z-index:100}.toast{background:var(--text);color:#fff;padding:.75rem 1rem;border-radius:8px;margin-top:.5rem}
+@media(max-width:1024px){.kanban-board{grid-template-columns:repeat(3,300px);overflow-x:auto}}
+@media(max-width:768px){.app-header,.kanban-toolbar{flex-direction:column;align-items:flex-start;height:auto}.header-actions,#patient-search{width:100%}}
