@@ -20,6 +20,7 @@ Senha = Senha_de_atendimento
 def view_bemvindo(request):
     """View que exibe a página institucional de boas-vindas."""
     return render(request, 'pacientes/BemVindo.html')
+
 def view_saladeespera(request):
     """View que exibe a página institucional de sala de espera."""
     return render(request, 'pacientes/sala-de-espera.html')
