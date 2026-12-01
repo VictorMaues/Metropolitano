@@ -22,7 +22,7 @@
 </nav>
 </aside>
 <div class="main">
-<header class="header"><button class="icon-btn" aria-label="Chat">Chat</button><time class="header-clock" id="header-clock" aria-label="Hora atual"></time><button class="icon-btn" id="help-button" aria-label="Abrir ajuda guiada" title="Ajuda guiada">?</button><img src="https://via.placeholder.com/32" alt="Avatar"></header>
+<header class="header"><time class="header-clock" id="header-clock" aria-label="Hora atual"></time><button class="icon-btn" id="help-button" aria-label="Abrir ajuda guiada" title="Ajuda guiada">?</button><img src="https://via.placeholder.com/32" alt="Avatar"></header>
 <section class="page-header">
 <div><h1 id="page-title">Lista de espera</h1><p>Agenda</p></div>
 <button class="add-btn" id="open-modal">+ Adicionar paciente</button>
@@ -54,7 +54,7 @@ const modal=document.getElementById("modal"),toggle=on=>modal.classList.toggle("
 document.getElementById("open-modal").onclick=()=>toggle(true);
 document.getElementById("close-modal").onclick=()=>toggle(false);
 document.querySelector(".expandable").onclick=e=>{e.preventDefault();let t=e.currentTarget;t.setAttribute("aria-expanded",t.getAttribute("aria-expanded")==="true"?"false":"true")};
-document.getElementById("help-button").onclick=()=>{
+function startHelpTour(){
   const driverFactory=window.driver?.js?.driver;
   if(!driverFactory){window.alert("Não foi possível carregar a ajuda guiada. Verifique sua conexão e tente novamente.");return}
   driverFactory({
@@ -71,7 +71,9 @@ document.getElementById("help-button").onclick=()=>{
       {element:"#open-modal",popover:{title:"Adicionar paciente",description:"Use este botão para iniciar o cadastro de um paciente na lista."}}
     ]
   }).drive();
-};
+}
+document.getElementById("help-button").onclick=startHelpTour;
+startHelpTour();
 </script>
 </body>
 </html>

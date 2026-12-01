@@ -10,9 +10,11 @@
 </head>
 <body>
 <header class="app-header">
+<div class="header-brand">
 <a href="index.html" class="brand-logo"><img class="brand-mark" src="{% static 'pacientes/img/logo.jpg' %}" alt="Logo Hospital Metropolitano"><strong>Hospital Metropolitano</strong></a>
+<a class="back-link" href="{% url 'sala-de-espera' %}">← Sala de espera</a>
+</div>
 <div class="header-actions">
-<input id="patient-search" type="search" placeholder="Buscar paciente ou médico...">
 <time class="header-clock" id="header-clock" aria-label="Hora atual"></time>
 <button class="header-help" id="help-button" type="button" aria-label="Abrir ajuda guiada" title="Ajuda guiada">?</button>
 <img class="avatar" src="https://via.placeholder.com/32" alt="Avatar">
@@ -21,6 +23,7 @@
 <section class="kanban-toolbar">
 <div><h1 id="page-title">Gestão de Sala de Espera</h1><p>Fluxo em tempo real de pacientes na recepção e consultórios.</p></div>
 <div class="toolbar-filters">
+<input id="patient-search" type="search" placeholder="Buscar paciente ou médico...">
 <select id="filter-doctor"><option value="">Todos os Médicos</option><option>Yasmin</option><option>Marcos</option><option>Diego</option></select>
 <select id="filter-room"><option value="">Todas as Salas</option><option>Consultório 1</option><option>Consultório 2</option><option>Sala de Procedimentos</option></select>
 </div>
@@ -81,7 +84,7 @@ function updateHeaderClock(){const now=new Date();clock.dateTime=now.toISOString
 updateHeaderClock();
 setInterval(updateHeaderClock,1000);
 
-document.getElementById("help-button").onclick=()=>{
+function startHelpTour(){
   const driverFactory=window.driver?.js?.driver;
   if(!driverFactory){window.alert("Não foi possível carregar a ajuda guiada. Verifique sua conexão e tente novamente.");return}
   driverFactory({
@@ -99,7 +102,9 @@ document.getElementById("help-button").onclick=()=>{
       {element:".kanban-card",popover:{title:"Cartões de pacientes",description:"Consulte os dados do paciente e use as ações disponíveis no cartão."}}
     ]
   }).drive();
-};
+}
+document.getElementById("help-button").onclick=startHelpTour;
+startHelpTour();
 </script>
 </body>
 </html>

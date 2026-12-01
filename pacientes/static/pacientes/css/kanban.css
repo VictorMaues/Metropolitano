@@ -26,7 +26,7 @@ body {
 /* Cabeçalho principal, identificação do sistema e ações do usuário. */
 .app-header {
   display: flex;
-  height: 64px;
+  min-height: 64px;
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1.5rem;
@@ -41,6 +41,27 @@ body {
   color: var(--text);
   font-size: 1.15rem;
   text-decoration: none;
+}
+
+.header-brand {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.back-link {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back-link:hover {
+  color: var(--text);
+  text-decoration: underline;
 }
 
 .brand-mark {
@@ -112,6 +133,8 @@ select {
 
 .toolbar-filters {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.6rem;
 }
 
@@ -368,6 +391,10 @@ select {
 
   .header-actions,
   #patient-search {
+    width: 100%;
+  }
+
+  .toolbar-filters {
     width: 100%;
   }
 
