@@ -55,6 +55,22 @@ body {
   gap: 0.75rem;
 }
 
+.header-clock {
+  color: #14532d;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.header-help {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+
 input,
 select {
   padding: 0.5rem 0.75rem;
@@ -353,5 +369,10 @@ select {
   .header-actions,
   #patient-search {
     width: 100%;
+  }
+
+  #patient-search {
+    flex: 1;
+    min-width: 0;
   }
 }

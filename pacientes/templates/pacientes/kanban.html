@@ -6,17 +6,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hospital Metropolitano - Painel Sala de Espera</title>
 <link rel="stylesheet" href="{% static 'pacientes/css/kanban.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
 </head>
 <body>
 <header class="app-header">
 <a href="index.html" class="brand-logo"><img class="brand-mark" src="{% static 'pacientes/img/logo.jpg' %}" alt="Logo Hospital Metropolitano"><strong>Hospital Metropolitano</strong></a>
 <div class="header-actions">
 <input id="patient-search" type="search" placeholder="Buscar paciente ou médico...">
+<time class="header-clock" id="header-clock" aria-label="Hora atual"></time>
+<button class="header-help" id="help-button" type="button" aria-label="Abrir ajuda guiada" title="Ajuda guiada">?</button>
 <img class="avatar" src="https://via.placeholder.com/32" alt="Avatar">
 </div>
 </header>
 <section class="kanban-toolbar">
-<div><h1>Gestão de Sala de Espera</h1><p>Fluxo em tempo real de pacientes na recepção e consultórios.</p></div>
+<div><h1 id="page-title">Gestão de Sala de Espera</h1><p>Fluxo em tempo real de pacientes na recepção e consultórios.</p></div>
 <div class="toolbar-filters">
 <select id="filter-doctor"><option value="">Todos os Médicos</option><option>Yasmin</option><option>Marcos</option><option>Diego</option></select>
 <select id="filter-room"><option value="">Todas as Salas</option><option>Consultório 1</option><option>Consultório 2</option><option>Sala de Procedimentos</option></select>
@@ -24,6 +27,7 @@
 </section>
 <main class="kanban-board" id="board"></main>
 <div class="toast-container" id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
 <script>
 const columns=[
 ["chegar","A chegar"],
@@ -71,6 +75,31 @@ document.getElementById("patient-search").oninput=filterCards;
 document.getElementById("filter-doctor").onchange=filterCards;
 document.getElementById("filter-room").onchange=filterCards;
 counters();
+
+const clock=document.getElementById("header-clock");
+function updateHeaderClock(){const now=new Date();clock.dateTime=now.toISOString();clock.textContent=now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+updateHeaderClock();
+setInterval(updateHeaderClock,1000);
+
+document.getElementById("help-button").onclick=()=>{
+  const driverFactory=window.driver?.js?.driver;
+  if(!driverFactory){window.alert("Não foi possível carregar a ajuda guiada. Verifique sua conexão e tente novamente.");return}
+  driverFactory({
+    showProgress:true,
+    progressText:"Etapa {{current}} de {{total}}",
+    nextBtnText:"Próximo",
+    prevBtnText:"Anterior",
+    doneBtnText:"Concluir",
+    closeBtnLabel:"Fechar",
+    steps:[
+      {element:"#page-title",popover:{title:"Painel da sala de espera",description:"Acompanhe o fluxo dos pacientes pelas etapas do atendimento."}},
+      {element:"#patient-search",popover:{title:"Buscar pacientes",description:"Pesquise pelo nome do paciente ou do médico."}},
+      {element:".toolbar-filters",popover:{title:"Filtros",description:"Filtre os cartões por médico ou sala."}},
+      {element:"#board",popover:{title:"Etapas do atendimento",description:"Cada coluna representa uma etapa. Arraste os cartões para atualizar o fluxo."}},
+      {element:".kanban-card",popover:{title:"Cartões de pacientes",description:"Consulte os dados do paciente e use as ações disponíveis no cartão."}}
+    ]
+  }).drive();
+};
 </script>
 </body>
 </html>

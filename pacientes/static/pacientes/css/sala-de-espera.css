@@ -109,6 +109,12 @@ nav .active {
   cursor: pointer;
 }
 
+.header-clock {
+  color: #14532d;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .header img {
   width: 32px;
   height: 32px;
