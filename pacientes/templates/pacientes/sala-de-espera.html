@@ -59,7 +59,7 @@ function startHelpTour(){
   if(!driverFactory){window.alert("Não foi possível carregar a ajuda guiada. Verifique sua conexão e tente novamente.");return}
   driverFactory({
     showProgress:true,
-    progressText:"Etapa {{current}} de {{total}}",
+    progressText:"{{current}} {{total}}",
     nextBtnText:"Próximo",
     prevBtnText:"Anterior",
     doneBtnText:"Concluir",
