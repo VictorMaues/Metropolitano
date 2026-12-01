@@ -142,6 +142,7 @@ JAZZMIN_SETTINGS = {
     'site_brand': 'Hospital Metropolitano',
 
     'site_logo': 'pacientes/img/logo.jpg',
+    'site_icon': 'pacientes/img/favicon.png',
 
     # Links no menu superior (Header)
     'topmenu_links': [
