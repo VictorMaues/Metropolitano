@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" href="{% static 'pacientes/img/favicon.png' %}">
 <link rel="stylesheet" href="{% static 'pacientes/css/kanban.css' %}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
+<link rel="stylesheet" href="{% static 'pacientes/css/header-help.css' %}">
+<link rel="stylesheet" href="{% static 'pacientes/css/footer.css' %}">
 </head>
 <body>
 <header class="app-header">
@@ -31,6 +33,7 @@
 </section>
 <main class="kanban-board" id="board"></main>
 <div class="toast-container" id="toast-container"></div>
+<footer class="page-footer"><small>Hospital Metropolitano</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
 <script>
 const columns=[
