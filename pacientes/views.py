@@ -1,3 +1,5 @@
+import csv
+
 import json
 import socket
 from functools import wraps
@@ -5,8 +7,8 @@ from urllib.parse import urlparse, urlunparse
 
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
-from django.db.models import Max
-from django.http import JsonResponse
+from django.db.models import Max, Q
+from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -309,6 +311,51 @@ def api_detalhe_paciente(request, pk):
         ],
         'url_admin': reverse('admin:pacientes_paciente_change', args=[p.pk]),
     })
+
+
+@doutor_ou_enfermeira_required
+def relatorio_export(request):
+    status = request.GET.get('status', 'all')
+    if status not in {'all', *(value for value, _ in Paciente.STATUS_CHOICES)}:
+        return HttpResponseBadRequest('Status inválido.')
+
+    pacientes = Paciente.objects.all()
+    if status != 'all':
+        pacientes = pacientes.filter(status=status)
+
+    termo = request.GET.get('q', '').strip()
+    if termo:
+        pacientes = pacientes.filter(
+            Q(nome__icontains=termo) | Q(numero_registro__icontains=termo)
+        )
+
+    response = HttpResponse(
+        content_type='text/csv',
+        headers={'Content-Disposition': 'attachment; filename="pacientes.csv"'},
+    )
+
+    writer = csv.writer(response)
+    writer.writerow([
+        'Data Entrada',
+        'Registro Hospitalar',
+        'Nome',
+        'Classificacao de Risco',
+        'Especialidade FAU',
+        'Hora 1º Atendimento',
+    ])
+
+    for paciente in pacientes.order_by('data_agendamento'):
+        writer.writerow([
+            timezone.localtime(paciente.data_agendamento).strftime('%d/%m/%Y %H:%M'),
+            paciente.numero_registro,
+            paciente.nome,
+            paciente.risco,
+            paciente.get_especialidade_primeiro_atendimento_display(),
+            paciente.hora_primeiro_atendimento.strftime('%H:%M')
+            if paciente.hora_primeiro_atendimento else '',
+        ])
+
+    return response
 
 
 # ---------------------------------------------------------------------------

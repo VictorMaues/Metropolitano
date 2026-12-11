@@ -42,6 +42,7 @@
     updatedAt: document.getElementById('updated-at'),
     refreshButton: document.getElementById('refresh-button'),
     tourButton: document.getElementById('tour-button'),
+    exportCsv: document.getElementById('export-csv'),
     filterButtons: document.querySelectorAll('[data-filter]'),
     toastContainer: document.getElementById('toast-container')
   };
@@ -562,6 +563,17 @@
       render();
     });
   });
+
+  if (elements.exportCsv) {
+    elements.exportCsv.addEventListener('click', (event) => {
+      event.preventDefault();
+      const url = new URL(elements.exportCsv.href);
+      const searchTerm = elements.patientSearch?.value.trim();
+      if (currentFilter !== 'all') url.searchParams.set('status', currentFilter);
+      if (searchTerm) url.searchParams.set('q', searchTerm);
+      window.location.assign(url);
+    });
+  }
 
   if (elements.refreshButton) {
     elements.refreshButton.addEventListener('click', () => {

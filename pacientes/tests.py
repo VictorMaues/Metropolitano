@@ -264,6 +264,29 @@ class DashboardAtendimentoTests(TestCase):
         resp = self.client.get(reverse('api_detalhe_paciente', args=[self.paciente.pk]))
         self.assertEqual(resp.status_code, 403)
 
+    def test_exportacao_csv_pacientes(self):
+        """A exportação CSV exige permissão e aceita os filtros da fila."""
+        response = self.client.get(reverse('relatorio_export'))
+        self.assertEqual(response.status_code, 302)
+
+        self.client.login(username='comum', password='password123')
+        response = self.client.get(reverse('relatorio_export'))
+        self.assertEqual(response.status_code, 403)
+
+        self.client.login(username='adm', password='admpassword')
+        response = self.client.get(reverse('relatorio_export'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'text/csv')
+        self.assertIn('pacientes.csv', response['Content-Disposition'])
+        self.assertContains(response, 'PAC-TEST-01')
+
+        response = self.client.get(
+            reverse('relatorio_export'),
+            {'status': 'service', 'q': 'PAC-TEST-01'},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'PAC-TEST-01')
+
 
 class SalaDeEsperaEKanbanPermissionTests(TestCase):
     def setUp(self):

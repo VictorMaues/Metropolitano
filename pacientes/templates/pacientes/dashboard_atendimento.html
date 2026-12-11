@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="{% static 'pacientes/css/driver.css' %}" />
 
     <!-- Folha de Estilos do Dashboard -->
-    <link rel="stylesheet" href="{% static 'pacientes/css/dashboard_atendimento.css' %}?v=1.5" />
+    <link rel="stylesheet" href="{% static 'pacientes/css/dashboard_atendimento.css' %}?v=1.8" />
   </head>
   <body>
     <!-- Token CSRF para requisições AJAX de status -->
@@ -147,29 +147,37 @@
           </div>
 
           <div class="toolbar">
-            <div class="search-wrap">
-              <i data-lucide="search"></i>
-              <label for="patient-search" class="sr-only">Buscar paciente ou código</label>
-              <input
-                id="patient-search"
-                class="search"
-                type="search"
-                placeholder="Buscar paciente ou código (RH)"
-              />
+            <div class="toolbar-search">
+              <div class="search-wrap">
+                <i data-lucide="search"></i>
+                <label for="patient-search" class="sr-only">Buscar paciente ou código</label>
+                <input
+                  id="patient-search"
+                  class="search"
+                  type="search"
+                  placeholder="Buscar paciente ou código (RH)"
+                />
+              </div>
+              <a id="export-csv" class="btn-export" href="{% url 'relatorio_export' %}">
+                <i data-lucide="download"></i>
+                Exportar CSV
+              </a>
             </div>
-            <div class="tabs" role="group" aria-label="Filtrar por status">
-              <button class="tab active" type="button" data-filter="all" aria-pressed="true">
-                Todos
-              </button>
-              <button class="tab" type="button" data-filter="waiting" aria-pressed="false">
-                Aguardando
-              </button>
-              <button class="tab" type="button" data-filter="service" aria-pressed="false">
-                Em atendimento
-              </button>
-              <button class="tab" type="button" data-filter="done" aria-pressed="false">
-                Concluídos
-              </button>
+            <div class="toolbar-actions">
+              <div class="tabs" role="group" aria-label="Filtrar por status">
+                <button class="tab active" type="button" data-filter="all" aria-pressed="true">
+                  Todos
+                </button>
+                <button class="tab" type="button" data-filter="waiting" aria-pressed="false">
+                  Aguardando
+                </button>
+                <button class="tab" type="button" data-filter="service" aria-pressed="false">
+                  Em atendimento
+                </button>
+                <button class="tab" type="button" data-filter="done" aria-pressed="false">
+                  Concluídos
+                </button>
+              </div>
             </div>
           </div>
 

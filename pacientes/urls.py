@@ -22,6 +22,7 @@ urlpatterns = [
     path('api/dashboard/pacientes/', views.api_dashboard_pacientes, name='api_dashboard_pacientes'),
     path('api/dashboard/paciente/<int:pk>/', views.api_detalhe_paciente, name='api_detalhe_paciente'),
     path('api/dashboard/paciente/<int:pk>/status/', views.api_atualizar_status_paciente, name='api_atualizar_status_paciente'),
+    path('pacientes/exportar.csv', views.relatorio_export, name='relatorio_export'),
 
     # Painel de senhas
     path('senhas/', views.view_portal_senhas, name='senhas_portal'),
